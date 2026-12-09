@@ -1,0 +1,100 @@
+{
+  "scenario": "same_stock_contention",
+  "description": "相同库存竞争：库存1的同一件器材按到达顺序仅一张得货；库存2时多张各自办成，第三张记录耗尽；筛选后保留前发生外部扣减，办理以当时库存为准。",
+  "vocab": {
+    "独占竞争槽": 0,
+    "足量竞争槽": 1,
+    "漂移槽": 2,
+    "漂移槽二": 3
+  },
+  "warehouses": ["WH_MAIN"],
+  "catalog": [
+    {"id": "SOLO", "warehouse": "WH_MAIN", "capacity": 1, "reg": 0,
+     "conditions": ["独占竞争槽"],
+     "note": "库存1：COMP_A/COMP_B 争抢同一件"},
+    {"id": "BULK", "warehouse": "WH_MAIN", "capacity": 2, "reg": 1,
+     "conditions": ["足量竞争槽"],
+     "note": "库存2：BULK_A/BULK_B 各自办成"},
+    {"id": "DRIFT", "warehouse": "WH_MAIN", "capacity": 1, "reg": 2,
+     "conditions": ["漂移槽"],
+     "note": "筛选后被外部渠道先扣1，保留时库存为0"},
+    {"id": "DRIFT2", "warehouse": "WH_MAIN", "capacity": 2, "reg": 3,
+     "conditions": ["漂移槽二"],
+     "note": "筛选后外部扣1，仍剩1，订单可办成"}
+  ],
+  "orders": [
+    {"id": "COMP_A", "warehouse": "WH_MAIN", "need": 1,
+     "conditions": ["独占竞争槽"], "arrival_hint": 1},
+    {"id": "COMP_B", "warehouse": "WH_MAIN", "need": 1,
+     "conditions": ["独占竞争槽"], "arrival_hint": 2},
+    {"id": "BULK_A", "warehouse": "WH_MAIN", "need": 1,
+     "conditions": ["足量竞争槽"], "arrival_hint": 3},
+    {"id": "BULK_B", "warehouse": "WH_MAIN", "need": 1,
+     "conditions": ["足量竞争槽"], "arrival_hint": 4},
+    {"id": "BULK_C", "warehouse": "WH_MAIN", "need": 1,
+     "conditions": ["足量竞争槽"], "arrival_hint": 5},
+    {"id": "DRIFT_O", "warehouse": "WH_MAIN", "need": 1,
+     "conditions": ["漂移槽"]},
+    {"id": "DRIFT2_O", "warehouse": "WH_MAIN", "need": 1,
+     "conditions": ["漂移槽二"]}
+  ],
+  "events": [
+    {
+      "op": "retain_batch",
+      "phase": "contention_single",
+      "out": "receipts/competition_single.jsonl",
+      "requests": [
+        {"request_id": "CMP_A", "order": "COMP_A"},
+        {"request_id": "CMP_B", "order": "COMP_B"}
+      ]
+    },
+    {
+      "op": "retain_batch",
+      "phase": "contention_bulk",
+      "out": "receipts/competition_bulk.jsonl",
+      "requests": [
+        {"request_id": "BLK_A", "order": "BULK_A"},
+        {"request_id": "BLK_B", "order": "BULK_B"},
+        {"request_id": "BLK_C", "order": "BULK_C"}
+      ]
+    },
+    {"op": "stock_adjust", "equipment": "DRIFT", "delta": -1,
+     "note": "筛选之后、保留之前，外部渠道占用唯一库存"},
+    {"op": "stock_adjust", "equipment": "DRIFT2", "delta": -1,
+     "note": "筛选之后外部占用1件，台账剩余1件"},
+    {
+      "op": "retain_batch",
+      "phase": "stock_drift",
+      "out": "receipts/stock_drift.jsonl",
+      "requests": [
+        {"request_id": "DRF_1", "order": "DRIFT_O"},
+        {"request_id": "DRF_2", "order": "DRIFT2_O"}
+      ]
+    }
+  ],
+  "expect": [
+    {"type": "receipt", "request_id": "CMP_A", "seq": 1,
+     "status": "reserved", "equipment_id": "SOLO", "qty": 1,
+     "stock_after": 0},
+    {"type": "receipt", "request_id": "CMP_B", "seq": 2,
+     "status": "failed", "reason": "no_available_stock"},
+    {"type": "receipt", "request_id": "BLK_A", "seq": 3,
+     "status": "reserved", "equipment_id": "BULK", "stock_after": 1},
+    {"type": "receipt", "request_id": "BLK_B", "seq": 4,
+     "status": "reserved", "equipment_id": "BULK", "stock_after": 0},
+    {"type": "receipt", "request_id": "BLK_C", "seq": 5,
+     "status": "failed", "reason": "no_available_stock"},
+    {"type": "receipt", "request_id": "DRF_1", "seq": 6,
+     "status": "failed", "reason": "no_available_stock"},
+    {"type": "receipt", "request_id": "DRF_2", "seq": 7,
+     "status": "reserved", "equipment_id": "DRIFT2",
+     "stock_after": 0},
+    {"type": "receipt_count", "phase": "contention_single",
+     "status": "reserved", "count": 1},
+    {"type": "receipt_count", "phase": "contention_bulk",
+     "status": "reserved", "count": 2},
+    {"type": "receipt_count", "phase": "stock_drift",
+     "status": "reserved", "count": 1},
+    {"type": "event_exists", "event": "stock_adjust"}
+  ]
+}

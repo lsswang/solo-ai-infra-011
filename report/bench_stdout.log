@@ -1,0 +1,37 @@
+[bench] === layout=packed ===
+[bench] native packed run 1/7:    97.9 ms  ids=933238 blocks=5
+[bench] native packed run 2/7:    95.4 ms  ids=933238 blocks=5
+[bench] native packed run 3/7:    96.8 ms  ids=933238 blocks=5
+[bench] native packed run 4/7:   103.0 ms  ids=933238 blocks=5
+[bench] native packed run 5/7:   100.4 ms  ids=933238 blocks=5
+[bench] native packed run 6/7:   100.7 ms  ids=933238 blocks=5
+[bench] native packed run 7/7:    99.0 ms  ids=933238 blocks=5
+[bench] python packed run 1/7:  3240.4 ms
+[bench] python packed run 2/7:  3256.5 ms
+[bench] python packed run 3/7:  3280.6 ms
+[bench] python packed run 4/7:  3284.6 ms
+[bench] python packed run 5/7:  3290.4 ms
+[bench] python packed run 6/7:  3291.6 ms
+[bench] python packed run 7/7:  3208.5 ms
+[bench] packed: native median 99.0 ms (tail 103.0 ms), py median 3.281 s, speedup 33.1x, checksum_match=True
+[bench] === layout=strided ===
+[bench] native strided run 1/7:    96.2 ms  ids=933238 blocks=5
+[bench] native strided run 2/7:    96.7 ms  ids=933238 blocks=5
+[bench] native strided run 3/7:    95.1 ms  ids=933238 blocks=5
+[bench] native strided run 4/7:    95.3 ms  ids=933238 blocks=5
+[bench] native strided run 5/7:    94.6 ms  ids=933238 blocks=5
+[bench] native strided run 6/7:    94.8 ms  ids=933238 blocks=5
+[bench] native strided run 7/7:    95.6 ms  ids=933238 blocks=5
+[bench] python strided run 1/7:  3369.7 ms
+[bench] python strided run 2/7:  3243.2 ms
+[bench] python strided run 3/7:  3253.6 ms
+[bench] python strided run 4/7:  3248.4 ms
+[bench] python strided run 5/7:  3253.2 ms
+[bench] python strided run 6/7:  3386.4 ms
+[bench] python strided run 7/7:  3373.7 ms
+[bench] strided: native median 95.3 ms (tail 96.7 ms), py median 3.254 s, speedup 34.1x, checksum_match=True
+[bench] report written: /workspace/report/bench_report.json
+[bench] PASSED=True
+  packed: speedup=33.145x native_median=0.098977s tail=0.102988s checksum_match=True
+  strided: speedup=34.137x native_median=0.09531s tail=0.096747s checksum_match=True
+  RSS increment=19.5 MiB (peak 37.39 MiB), ok=True

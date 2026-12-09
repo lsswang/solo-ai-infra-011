@@ -1,0 +1,177 @@
+{
+  "checks": [
+    {
+      "check": "filter_both_layouts_match_oracle",
+      "detail": {
+        "layouts_equal": true,
+        "packed": {
+          "mismatch_orders": [],
+          "ok": true,
+          "orders": 7,
+          "result_ids": 14
+        },
+        "strided": {
+          "mismatch_orders": [],
+          "ok": true,
+          "orders": 7,
+          "result_ids": 14
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "expect#0",
+      "detail": {
+        "receipt": "{\"attempts\":[{\"equipment_id\":\"LC01\",\"ok\":true,\"reason\":\"reserved\",\"stock_after\":1}],\"equipment_id\":\"LC01\",\"kind\":\"retention\",\"note\":null,\"order_id\":\"ORD_HIST\",\"phase\":\"before_deactivate\",\"qty\":1,\"reason\":null,\"request_id\":\"R_HIST\",\"seq\":1,\"status\":\"reserved\",\"stock_after\":1}"
+      },
+      "ok": true
+    },
+    {
+      "check": "expect#1",
+      "detail": {
+        "receipt": "{\"attempts\":[{\"equipment_id\":\"LC01\",\"ok\":true,\"reason\":\"reserved\",\"stock_after\":0}],\"equipment_id\":\"LC01\",\"kind\":\"retention\",\"note\":null,\"order_id\":\"ORD_LIGHT_A\",\"phase\":\"before_deactivate\",\"qty\":1,\"reason\":null,\"request_id\":\"R_LIGHT_A\",\"seq\":2,\"status\":\"reserved\",\"stock_after\":0}"
+      },
+      "ok": true
+    },
+    {
+      "check": "expect#2",
+      "detail": {
+        "receipt": "{\"attempts\":[{\"equipment_id\":\"LC01\",\"ok\":false,\"qty\":1,\"reason\":\"stock_exhausted\",\"stock\":0},{\"equipment_id\":\"LC02\",\"ok\":true,\"reason\":\"reserved\",\"stock_after\":0}],\"equipment_id\":\"LC02\",\"kind\":\"retention\",\"note\":null,\"order_id\":\"ORD_LIGHT_B\",\"phase\":\"before_deactivate\",\"qty\":1,\"reason\":null,\"request_id\":\"R_LIGHT_B\",\"seq\":3,\"status\":\"reserved\",\"stock_after\":0}"
+      },
+      "ok": true
+    },
+    {
+      "check": "expect#3",
+      "detail": {
+        "receipt": "{\"attempts\":[{\"equipment_id\":\"FX01\",\"ok\":true,\"reason\":\"reserved\",\"stock_after\":0}],\"equipment_id\":\"FX01\",\"kind\":\"retention\",\"note\":null,\"order_id\":\"ORD_UNIQUE\",\"phase\":\"before_deactivate\",\"qty\":1,\"reason\":null,\"request_id\":\"R_UNIQUE\",\"seq\":4,\"status\":\"reserved\",\"stock_after\":0}"
+      },
+      "ok": true
+    },
+    {
+      "check": "expect#4",
+      "detail": {
+        "receipt": "{\"attempts\":[{\"equipment_id\":\"LC_AUX\",\"ok\":true,\"reason\":\"reserved\",\"stock_after\":4}],\"equipment_id\":\"LC_AUX\",\"kind\":\"retention\",\"note\":null,\"order_id\":\"ORD_AUX_TRAP\",\"phase\":\"before_deactivate\",\"qty\":1,\"reason\":null,\"request_id\":\"R_AUX\",\"seq\":5,\"status\":\"reserved\",\"stock_after\":4}"
+      },
+      "ok": true
+    },
+    {
+      "check": "expect#5",
+      "detail": [
+        "{\"attempts\":[{\"equipment_id\":\"LC01\",\"ok\":true,\"reason\":\"reserved\",\"stock_after\":1}],\"equipment_id\":\"LC01\",\"kind\":\"retention\",\"note\":null,\"order_id\":\"ORD_HIST\",\"phase\":\"before_deactivate\",\"qty\":1,\"reason\":null,\"request_id\":\"R_HIST\",\"seq\":1,\"status\":\"reserved\",\"stock_after\":1}",
+        "{\"attempts\":[],\"equipment_id\":null,\"kind\":\"ship_history\",\"note\":\"活动结束出库，进入可查历史\",\"order_id\":\"ORD_HIST\",\"phase\":\"\",\"qty\":1,\"reason\":null,\"request_id\":null,\"seq\":null,\"status\":\"shipped\",\"stock_after\":null}"
+      ],
+      "ok": true
+    },
+    {
+      "check": "expect#6",
+      "detail": {
+        "event": {
+          "active": false,
+          "affected_unshipped": [
+            {
+              "arrival_seq": 2,
+              "equipment_id": "LC01",
+              "order_id": "ORD_LIGHT_A",
+              "qty": 1
+            }
+          ],
+          "equipment_id": "LC01",
+          "note": "紧急停用：影响所有未出库订单及其剩余调配",
+          "type": "deactivate",
+          "unaffected_shipped": [
+            {
+              "arrival_seq": 1,
+              "equipment_id": "LC01",
+              "order_id": "ORD_HIST",
+              "qty": 1
+            }
+          ]
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "expect#7",
+      "detail": [
+        "{\"attempts\":[],\"equipment_id\":\"LC01\",\"kind\":\"deactivation_release\",\"note\":\"紧急停用：影响所有未出库订单及其剩余调配\",\"order_id\":\"ORD_LIGHT_A\",\"phase\":\"deactivation\",\"qty\":1,\"reason\":\"equipment_deactivated\",\"request_id\":null,\"seq\":2,\"status\":\"released\",\"stock_after\":0}"
+      ],
+      "ok": true
+    },
+    {
+      "check": "expect#8",
+      "detail": {
+        "receipt": "{\"attempts\":[{\"equipment_id\":\"LC01\",\"ok\":false,\"reason\":\"inactive\",\"stock\":0},{\"equipment_id\":\"LC02\",\"ok\":false,\"qty\":1,\"reason\":\"stock_exhausted\",\"stock\":0},{\"equipment_id\":\"LC03\",\"ok\":true,\"reason\":\"reserved\",\"stock_after\":0}],\"equipment_id\":\"LC03\",\"kind\":\"retention\",\"note\":null,\"order_id\":\"ORD_LIGHT_A\",\"phase\":\"after_deactivate\",\"qty\":1,\"reason\":null,\"request_id\":\"REALLOC_A\",\"seq\":6,\"status\":\"reserved\",\"stock_after\":0}"
+      },
+      "ok": true
+    },
+    {
+      "check": "expect#9",
+      "detail": {
+        "receipt": "{\"attempts\":[{\"equipment_id\":\"LC01\",\"ok\":false,\"reason\":\"inactive\",\"stock\":0},{\"equipment_id\":\"LC02\",\"ok\":false,\"qty\":1,\"reason\":\"stock_exhausted\",\"stock\":0},{\"equipment_id\":\"LC03\",\"ok\":false,\"qty\":1,\"reason\":\"stock_exhausted\",\"stock\":0}],\"equipment_id\":null,\"kind\":\"retention\",\"note\":\"候选器材当前可用库存均不足\",\"order_id\":\"ORD_LIGHT_C\",\"phase\":\"after_deactivate\",\"qty\":1,\"reason\":\"no_available_stock\",\"request_id\":\"R_LIGHT_C\",\"seq\":7,\"status\":\"failed\",\"stock_after\":null}"
+      },
+      "ok": true
+    },
+    {
+      "check": "expect#10",
+      "detail": {
+        "receipt": "{\"attempts\":[],\"equipment_id\":null,\"kind\":\"retention\",\"note\":\"筛选结果为空：本库房无满足条件/容量的器材\",\"order_id\":\"ORD_NO_MATCH\",\"phase\":\"after_deactivate\",\"qty\":1,\"reason\":\"no_candidate\",\"request_id\":\"R_NO_MATCH\",\"seq\":8,\"status\":\"failed\",\"stock_after\":null}"
+      },
+      "ok": true
+    },
+    {
+      "check": "expect#11",
+      "detail": {
+        "count": 5,
+        "expected": 5,
+        "request_ids": [
+          "R_HIST",
+          "R_LIGHT_A",
+          "R_LIGHT_B",
+          "R_UNIQUE",
+          "R_AUX"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "check": "expect#12",
+      "detail": {
+        "count": 1,
+        "expected": 1,
+        "request_ids": [
+          "REALLOC_A"
+        ]
+      },
+      "ok": true
+    }
+  ],
+  "checks_passed": true,
+  "event_count": 2,
+  "filter": {
+    "layouts_equal": true,
+    "packed": {
+      "mismatch_orders": [],
+      "ok": true,
+      "orders": 7,
+      "result_ids": 14
+    },
+    "strided": {
+      "mismatch_orders": [],
+      "ok": true,
+      "orders": 7,
+      "result_ids": 14
+    }
+  },
+  "output_sha256": {
+    "all_receipts.jsonl": "f43e647eeae698850f8ebeb617e02b45e57d379bc0e1917644c33a69a66e804c",
+    "events.jsonl": "b8c15bcbcfeb504c56551e02f302fb0ab4b643e8555beee291420d02653812e4",
+    "events/deactivation_release.jsonl": "c04df8e73645b1624d37001ec9b6b397a610ce93f6a0dd807ac04507981a450e",
+    "history.jsonl": "5784aa25836d85f4a6708da9a93be887b112a554ee8400548d55e3a91d696ece",
+    "receipts/deact_after.jsonl": "d5ef146f2ebd424520d0ca482f072265f753c110a8834e671cbe43b22fe27093",
+    "receipts/deact_before.jsonl": "b7b4b72d654637c42367219670a9b22e10f718b65705c43911b99a48e3704835"
+  },
+  "receipt_count": 10,
+  "scenario": "deactivation_before_after",
+  "script_path": "acceptance_deactivation.json",
+  "script_sha256": "fd469232364d49fe1ab2cadea4e8d131f003532dc4332715798d9375c09747eb"
+}

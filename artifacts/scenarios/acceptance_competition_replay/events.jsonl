@@ -1,0 +1,2 @@
+{"delta":-1,"equipment_id":"DRIFT","note":"筛选之后、保留之前，外部渠道占用唯一库存","stock_after":0,"type":"stock_adjust"}
+{"delta":-1,"equipment_id":"DRIFT2","note":"筛选之后外部占用1件，台账剩余1件","stock_after":1,"type":"stock_adjust"}

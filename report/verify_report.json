@@ -1,0 +1,91 @@
+{
+  "edge_checks": {
+    "checks": [
+      {
+        "check": "tiny_oracle_expected",
+        "detail": "oracle=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]] expected=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]]",
+        "ok": true
+      },
+      {
+        "check": "tiny_native_packed_vs_oracle",
+        "detail": "got=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]]",
+        "ok": true
+      },
+      {
+        "check": "tiny_native_packed_exact",
+        "detail": "got=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]] expected=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]]",
+        "ok": true
+      },
+      {
+        "check": "tiny_native_strided_vs_oracle",
+        "detail": "got=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]]",
+        "ok": true
+      },
+      {
+        "check": "tiny_native_strided_exact",
+        "detail": "got=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]] expected=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]]",
+        "ok": true
+      },
+      {
+        "check": "contention_stock1_first_wins",
+        "detail": "r1={\"attempts\":[{\"equipment_id\":\"S\",\"ok\":true,\"reason\":\"reserved\",\"stock_after\":0}],\"equipment_id\":\"S\",\"kind\":\"retention\",\"note\":null,\"order_id\":\"O1\",\"phase\":\"\",\"qty\":1,\"reason\":null,\"request_id\":\"a\",\"seq\":1,\"status\":\"reserved\",\"stock_after\":0} r2={\"attempts\":[{\"equipment_id\":\"S\",\"ok\":false,\"qty\":1,\"reason\":\"stock_exhausted\",\"stock\":0}],\"equipment_id\":null,\"kind\":\"retention\",\"note\":\"候选器材当前可用库存均不足\",\"order_id\":\"O2\",\"phase\":\"\",\"qty\":1,\"reason\":\"no_available_stock\",\"request_id\":\"b\",\"seq\":2,\"status\":\"failed\",\"stock_after\":null}",
+        "ok": true
+      },
+      {
+        "check": "stock2_two_orders_both_reserved",
+        "detail": "stocks=[1, 0]",
+        "ok": true
+      },
+      {
+        "check": "drift_uses_current_stock",
+        "detail": "{\"attempts\":[{\"equipment_id\":\"D\",\"ok\":false,\"qty\":1,\"reason\":\"stock_exhausted\",\"stock\":0}],\"equipment_id\":null,\"kind\":\"retention\",\"note\":\"候选器材当前可用库存均不足\",\"order_id\":\"OD\",\"phase\":\"\",\"qty\":1,\"reason\":\"no_available_stock\",\"request_id\":\"d\",\"seq\":1,\"status\":\"failed\",\"stock_after\":null}",
+        "ok": true
+      },
+      {
+        "check": "cross_warehouse_rejected",
+        "detail": "{\"attempts\":[{\"equipment_id\":\"X\",\"ok\":false,\"order_warehouse\":\"W1\",\"reason\":\"cross_warehouse_rejected\",\"warehouse\":\"W2\"}],\"equipment_id\":null,\"kind\":\"retention\",\"note\":\"候选均不属于订单库房，禁止跨库房凑齐\",\"order_id\":\"OX\",\"phase\":\"\",\"qty\":1,\"reason\":\"cross_warehouse_blocked\",\"request_id\":\"x\",\"seq\":1,\"status\":\"failed\",\"stock_after\":null}",
+        "ok": true
+      },
+      {
+        "check": "deactivate_hits_unshipped_only",
+        "detail": "event={'type': 'deactivate', 'equipment_id': 'E', 'note': '', 'active': False, 'affected_unshipped': [{'order_id': 'OA', 'equipment_id': 'E', 'qty': 1, 'arrival_seq': 2}], 'unaffected_shipped': [{'order_id': 'OH', 'equipment_id': 'E', 'qty': 1, 'arrival_seq': 1}]}",
+        "ok": true
+      },
+      {
+        "check": "empty_candidate_reason",
+        "detail": "{\"attempts\":[],\"equipment_id\":null,\"kind\":\"retention\",\"note\":\"筛选结果为空：本库房无满足条件/容量的器材\",\"order_id\":\"OE\",\"phase\":\"\",\"qty\":1,\"reason\":\"no_candidate\",\"request_id\":\"empty\",\"seq\":1,\"status\":\"failed\",\"stock_after\":null}",
+        "ok": true
+      }
+    ],
+    "ok": true
+  },
+  "layout_verification": {
+    "packed": {
+      "ids_checked": 933238,
+      "layout": "packed",
+      "mismatch_count": 0,
+      "mismatch_sample": [],
+      "native_checksum": 12014379857378744761,
+      "ok": true,
+      "orders_checked": 65536
+    },
+    "strided": {
+      "ids_checked": 933238,
+      "layout": "strided",
+      "mismatch_count": 0,
+      "mismatch_sample": [],
+      "native_checksum": 12014379857378744761,
+      "ok": true,
+      "orders_checked": 65536
+    }
+  },
+  "oracle_dump": {
+    "checksum": 12014379857378744761,
+    "elapsed_s": 3.235587815994222,
+    "orders": 65536,
+    "path": "/workspace/artifacts/oracle_expected.bin",
+    "result_ids": 933238,
+    "words": 1064310
+  },
+  "passed": true
+}

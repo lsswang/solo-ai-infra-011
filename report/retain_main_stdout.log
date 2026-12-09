@@ -1,0 +1,13 @@
+{
+  "plan": "/workspace/artifacts/main_plan_packed.jsonl",
+  "receipts": "/workspace/artifacts/receipts/big_retention_receipts.jsonl",
+  "requests": 65536,
+  "reserved_orders": 8798,
+  "failed_orders": 56738,
+  "failure_reasons": {
+    "no_candidate": 36862,
+    "no_available_stock": 19876
+  },
+  "total_units_deducted": 13995,
+  "equipment_with_remaining_stock": 0
+}

@@ -1,0 +1,2 @@
+{"attempts":[{"equipment_id":"LC01","ok":true,"reason":"reserved","stock_after":1}],"equipment_id":"LC01","kind":"retention","note":null,"order_id":"ORD_HIST","phase":"before_deactivate","qty":1,"reason":null,"request_id":"R_HIST","seq":1,"status":"reserved","stock_after":1}
+{"attempts":[],"equipment_id":null,"kind":"ship_history","note":"活动结束出库，进入可查历史","order_id":"ORD_HIST","phase":"","qty":1,"reason":null,"request_id":null,"seq":null,"status":"shipped","stock_after":null}

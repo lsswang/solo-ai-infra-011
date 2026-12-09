@@ -1,0 +1,443 @@
+{
+  "elapsed_s": 64.07,
+  "passed": true,
+  "stages": {
+    "benchmark": {
+      "layouts": {
+        "packed": {
+          "checksum_match": true,
+          "meets_6x_median_throughput": true,
+          "native": {
+            "breakdown_median_s": {
+              "consume_s": 0.075878,
+              "create_s": 0.000185,
+              "marshal_s": 0.011069
+            },
+            "checksum": "0xa6bba6d34bab19b9",
+            "median_ids_per_s": 9428792.3,
+            "median_ids_per_s_of_runs": 9428792.3,
+            "median_orders_per_s": 662130.5,
+            "median_s": 0.098977,
+            "reps": 7,
+            "runs_s": [
+              0.097902,
+              0.095413,
+              0.096799,
+              0.102988,
+              0.1004,
+              0.100703,
+              0.098977
+            ],
+            "tail_max_s": 0.102988,
+            "tail_min_s": 0.095413,
+            "tail_ratio_max_over_median": 1.041,
+            "tail_worst_ids_per_s": 9061627.0,
+            "warmup_runs": 1
+          },
+          "python_baseline": {
+            "checksum": "0xa6bba6d34bab19b9",
+            "median_ids_per_s": 284473.9,
+            "median_ids_per_s_of_runs": 284473.9,
+            "median_s": 3.280575,
+            "reps": 7,
+            "runs_s": [
+              3.240416,
+              3.2565,
+              3.280575,
+              3.284631,
+              3.290352,
+              3.291587,
+              3.208472
+            ],
+            "tail_max_s": 3.291587,
+            "warmup_runs": 1
+          },
+          "speedup_median_throughput": 33.145,
+          "speedup_median_time": 33.145
+        },
+        "strided": {
+          "checksum_match": true,
+          "meets_6x_median_throughput": true,
+          "native": {
+            "breakdown_median_s": {
+              "consume_s": 0.072088,
+              "create_s": 0.00017,
+              "marshal_s": 0.012595
+            },
+            "checksum": "0xa6bba6d34bab19b9",
+            "median_ids_per_s": 9791649.8,
+            "median_ids_per_s_of_runs": 9791649.8,
+            "median_orders_per_s": 687611.9,
+            "median_s": 0.09531,
+            "reps": 7,
+            "runs_s": [
+              0.096247,
+              0.096747,
+              0.095074,
+              0.09531,
+              0.09461,
+              0.094786,
+              0.09556
+            ],
+            "tail_max_s": 0.096747,
+            "tail_min_s": 0.09461,
+            "tail_ratio_max_over_median": 1.015,
+            "tail_worst_ids_per_s": 9646162.7,
+            "warmup_runs": 1
+          },
+          "python_baseline": {
+            "checksum": "0xa6bba6d34bab19b9",
+            "median_ids_per_s": 286830.4,
+            "median_ids_per_s_of_runs": 286830.4,
+            "median_s": 3.253623,
+            "reps": 7,
+            "runs_s": [
+              3.369686,
+              3.243173,
+              3.253623,
+              3.248359,
+              3.253155,
+              3.386416,
+              3.373748
+            ],
+            "tail_max_s": 3.386416,
+            "warmup_runs": 1
+          },
+          "speedup_median_throughput": 34.137,
+          "speedup_median_time": 34.137
+        }
+      },
+      "machine": {
+        "compiler": "cc (Debian 12.2.0-14+deb12u1) 12.2.0",
+        "cpu_count_os": 8,
+        "machine_arch": "aarch64",
+        "native_lib_sha256": "172bba1b1fff165dd9c1c8982238dfe46decf9ffa84c47bb2c977bbb3dfadd65",
+        "native_version": "stage_filter/1.0.0",
+        "platform": "Linux-6.8.0-100-generic-aarch64-with-glibc2.36",
+        "python": "3.11.2",
+        "python_executable": "/opt/solo-ai-infra/bin/python",
+        "single_threaded_by_design": true
+      },
+      "passed": true,
+      "rss": {
+        "baseline_vmrss_kib_at_start": 18316,
+        "increment_mib_vs_start": 19.5,
+        "limit_mib": 96.0,
+        "ok": true,
+        "peak_rss_mib": 37.39,
+        "peak_vmhwm_kib": 38288,
+        "rusage_maxrss_kib": 38288
+      },
+      "subprocess_returncode": 0,
+      "task": "stage-filter-benchmark",
+      "thresholds": {
+        "measurements_after_warmup": 7,
+        "min_speedup_median_throughput": 6.0,
+        "rss_delta_mib_limit": 96.0
+      },
+      "workload": {
+        "condition_count_hist": {
+          "0": 5238,
+          "1": 16024,
+          "2": 15700,
+          "3": 11920,
+          "4": 7942,
+          "5": 4749,
+          "6": 1999,
+          "7": 1329,
+          "8": 635
+        },
+        "condition_range_per_order": [
+          0,
+          8
+        ],
+        "n_equipment": 4096,
+        "n_orders": 65536,
+        "seed": 20261209,
+        "total_result_ids": 933238
+      }
+    },
+    "edge_checks": {
+      "checks": [
+        {
+          "check": "tiny_oracle_expected",
+          "detail": "oracle=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]] expected=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]]",
+          "ok": true
+        },
+        {
+          "check": "tiny_native_packed_vs_oracle",
+          "detail": "got=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]]",
+          "ok": true
+        },
+        {
+          "check": "tiny_native_packed_exact",
+          "detail": "got=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]] expected=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]]",
+          "ok": true
+        },
+        {
+          "check": "tiny_native_strided_vs_oracle",
+          "detail": "got=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]]",
+          "ok": true
+        },
+        {
+          "check": "tiny_native_strided_exact",
+          "detail": "got=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]] expected=[[30, 10], [30], [40], [30], [], [], [30, 10, 20]]",
+          "ok": true
+        },
+        {
+          "check": "contention_stock1_first_wins",
+          "detail": "r1={\"attempts\":[{\"equipment_id\":\"S\",\"ok\":true,\"reason\":\"reserved\",\"stock_after\":0}],\"equipment_id\":\"S\",\"kind\":\"retention\",\"note\":null,\"order_id\":\"O1\",\"phase\":\"\",\"qty\":1,\"reason\":null,\"request_id\":\"a\",\"seq\":1,\"status\":\"reserved\",\"stock_after\":0} r2={\"attempts\":[{\"equipment_id\":\"S\",\"ok\":false,\"qty\":1,\"reason\":\"stock_exhausted\",\"stock\":0}],\"equipment_id\":null,\"kind\":\"retention\",\"note\":\"候选器材当前可用库存均不足\",\"order_id\":\"O2\",\"phase\":\"\",\"qty\":1,\"reason\":\"no_available_stock\",\"request_id\":\"b\",\"seq\":2,\"status\":\"failed\",\"stock_after\":null}",
+          "ok": true
+        },
+        {
+          "check": "stock2_two_orders_both_reserved",
+          "detail": "stocks=[1, 0]",
+          "ok": true
+        },
+        {
+          "check": "drift_uses_current_stock",
+          "detail": "{\"attempts\":[{\"equipment_id\":\"D\",\"ok\":false,\"qty\":1,\"reason\":\"stock_exhausted\",\"stock\":0}],\"equipment_id\":null,\"kind\":\"retention\",\"note\":\"候选器材当前可用库存均不足\",\"order_id\":\"OD\",\"phase\":\"\",\"qty\":1,\"reason\":\"no_available_stock\",\"request_id\":\"d\",\"seq\":1,\"status\":\"failed\",\"stock_after\":null}",
+          "ok": true
+        },
+        {
+          "check": "cross_warehouse_rejected",
+          "detail": "{\"attempts\":[{\"equipment_id\":\"X\",\"ok\":false,\"order_warehouse\":\"W1\",\"reason\":\"cross_warehouse_rejected\",\"warehouse\":\"W2\"}],\"equipment_id\":null,\"kind\":\"retention\",\"note\":\"候选均不属于订单库房，禁止跨库房凑齐\",\"order_id\":\"OX\",\"phase\":\"\",\"qty\":1,\"reason\":\"cross_warehouse_blocked\",\"request_id\":\"x\",\"seq\":1,\"status\":\"failed\",\"stock_after\":null}",
+          "ok": true
+        },
+        {
+          "check": "deactivate_hits_unshipped_only",
+          "detail": "event={'type': 'deactivate', 'equipment_id': 'E', 'note': '', 'active': False, 'affected_unshipped': [{'order_id': 'OA', 'equipment_id': 'E', 'qty': 1, 'arrival_seq': 2}], 'unaffected_shipped': [{'order_id': 'OH', 'equipment_id': 'E', 'qty': 1, 'arrival_seq': 1}]}",
+          "ok": true
+        },
+        {
+          "check": "empty_candidate_reason",
+          "detail": "{\"attempts\":[],\"equipment_id\":null,\"kind\":\"retention\",\"note\":\"筛选结果为空：本库房无满足条件/容量的器材\",\"order_id\":\"OE\",\"phase\":\"\",\"qty\":1,\"reason\":\"no_candidate\",\"request_id\":\"empty\",\"seq\":1,\"status\":\"failed\",\"stock_after\":null}",
+          "ok": true
+        }
+      ],
+      "ok": true,
+      "passed": 11,
+      "total": 11
+    },
+    "main_retention": {
+      "filter_exit": 0,
+      "ok": true,
+      "retain_exit": 0,
+      "summary": {
+        "equipment_with_remaining_stock": 0,
+        "failed_orders": 56738,
+        "failure_reasons": {
+          "no_available_stock": 19876,
+          "no_candidate": 36862
+        },
+        "plan": "/workspace/artifacts/main_plan_packed.jsonl",
+        "receipts": "/workspace/artifacts/receipts/big_retention_receipts.jsonl",
+        "requests": 65536,
+        "reserved_orders": 8798,
+        "total_units_deducted": 13995
+      }
+    },
+    "main_verification": {
+      "exit_code": 0,
+      "layouts": {
+        "packed": {
+          "ids_checked": 933238,
+          "layout": "packed",
+          "mismatch_count": 0,
+          "mismatch_sample": [],
+          "native_checksum": 12014379857378744761,
+          "ok": true,
+          "orders_checked": 65536
+        },
+        "strided": {
+          "ids_checked": 933238,
+          "layout": "strided",
+          "mismatch_count": 0,
+          "mismatch_sample": [],
+          "native_checksum": 12014379857378744761,
+          "ok": true,
+          "orders_checked": 65536
+        }
+      },
+      "ok": true,
+      "oracle": {
+        "checksum": 12014379857378744761,
+        "elapsed_s": 3.235587815994222,
+        "orders": 65536,
+        "path": "/workspace/artifacts/oracle_expected.bin",
+        "result_ids": 933238,
+        "words": 1064310
+      }
+    },
+    "native_build": {
+      "build_s": 0.001,
+      "bytes": 69976,
+      "lib_path": "/workspace/stage_ledger/libstagefilter.so",
+      "sha256": "172bba1b1fff165dd9c1c8982238dfe46decf9ffa84c47bb2c977bbb3dfadd65",
+      "version": "stage_filter/1.0.0"
+    },
+    "receipts_index": {
+      "competition": {
+        "competition_all_receipts.jsonl": {
+          "bytes": 2087,
+          "lines": 7,
+          "path": "/workspace/artifacts/receipts/competition_all_receipts.jsonl",
+          "sha256": "11422820ced463d494eba3783ebf117138b262ffd051caccaa6388ad5de7a9ea"
+        },
+        "competition_bulk_stock2.jsonl": {
+          "bytes": 875,
+          "lines": 3,
+          "path": "/workspace/artifacts/receipts/competition_bulk_stock2.jsonl",
+          "sha256": "eeb739166f547081d4cd851323240f4eee75cbc9c5c74c516840d6b6873db602"
+        },
+        "competition_events.jsonl": {
+          "bytes": 276,
+          "lines": 2,
+          "path": "/workspace/artifacts/receipts/competition_events.jsonl",
+          "sha256": "8a68b4203f14e7d30e5aedad959d0923aef13974a7f89f83337e62c790324b01"
+        },
+        "competition_single_stock1.jsonl": {
+          "bytes": 608,
+          "lines": 2,
+          "path": "/workspace/artifacts/receipts/competition_single_stock1.jsonl",
+          "sha256": "6bfe0c2acba58f363c3346413b3cacb5dd109e0b775375a9e12afa8fddb4d384"
+        },
+        "competition_stock_drift.jsonl": {
+          "bytes": 604,
+          "lines": 2,
+          "path": "/workspace/artifacts/receipts/competition_stock_drift.jsonl",
+          "sha256": "85d656c87c7bf075987965d4624c1623f27ef7c626f423e54ad44199e7a3c655"
+        }
+      },
+      "deactivation": {
+        "deactivation_after.jsonl": {
+          "bytes": 1196,
+          "lines": 3,
+          "path": "/workspace/artifacts/receipts/deactivation_after.jsonl",
+          "sha256": "d5ef146f2ebd424520d0ca482f072265f753c110a8834e671cbe43b22fe27093"
+        },
+        "deactivation_before.jsonl": {
+          "bytes": 1483,
+          "lines": 5,
+          "path": "/workspace/artifacts/receipts/deactivation_before.jsonl",
+          "sha256": "b7b4b72d654637c42367219670a9b22e10f718b65705c43911b99a48e3704835"
+        },
+        "deactivation_events.jsonl": {
+          "bytes": 461,
+          "lines": 2,
+          "path": "/workspace/artifacts/receipts/deactivation_events.jsonl",
+          "sha256": "b8c15bcbcfeb504c56551e02f302fb0ab4b643e8555beee291420d02653812e4"
+        },
+        "deactivation_history.jsonl": {
+          "bytes": 505,
+          "lines": 2,
+          "path": "/workspace/artifacts/receipts/deactivation_history.jsonl",
+          "sha256": "5784aa25836d85f4a6708da9a93be887b112a554ee8400548d55e3a91d696ece"
+        },
+        "deactivation_release.jsonl": {
+          "bytes": 289,
+          "lines": 1,
+          "path": "/workspace/artifacts/receipts/deactivation_release.jsonl",
+          "sha256": "c04df8e73645b1624d37001ec9b6b397a610ce93f6a0dd807ac04507981a450e"
+        }
+      }
+    },
+    "scenarios": [
+      {
+        "canonical_dir": "/workspace/artifacts/scenarios/acceptance_deactivation",
+        "checks_passed": 14,
+        "checks_total": 14,
+        "failed_checks": [],
+        "key": "deactivation",
+        "manifest_sha256": {
+          "run1": "92447f7ea308a7a7c24a312ff5d394a2a14c6c06983725e4e06de578ddaf2f78",
+          "run2": "92447f7ea308a7a7c24a312ff5d394a2a14c6c06983725e4e06de578ddaf2f78"
+        },
+        "receipt_files": {
+          "deactivation_after.jsonl": {
+            "bytes": 1196,
+            "lines": 3,
+            "path": "/workspace/artifacts/receipts/deactivation_after.jsonl",
+            "sha256": "d5ef146f2ebd424520d0ca482f072265f753c110a8834e671cbe43b22fe27093"
+          },
+          "deactivation_before.jsonl": {
+            "bytes": 1483,
+            "lines": 5,
+            "path": "/workspace/artifacts/receipts/deactivation_before.jsonl",
+            "sha256": "b7b4b72d654637c42367219670a9b22e10f718b65705c43911b99a48e3704835"
+          },
+          "deactivation_events.jsonl": {
+            "bytes": 461,
+            "lines": 2,
+            "path": "/workspace/artifacts/receipts/deactivation_events.jsonl",
+            "sha256": "b8c15bcbcfeb504c56551e02f302fb0ab4b643e8555beee291420d02653812e4"
+          },
+          "deactivation_history.jsonl": {
+            "bytes": 505,
+            "lines": 2,
+            "path": "/workspace/artifacts/receipts/deactivation_history.jsonl",
+            "sha256": "5784aa25836d85f4a6708da9a93be887b112a554ee8400548d55e3a91d696ece"
+          },
+          "deactivation_release.jsonl": {
+            "bytes": 289,
+            "lines": 1,
+            "path": "/workspace/artifacts/receipts/deactivation_release.jsonl",
+            "sha256": "c04df8e73645b1624d37001ec9b6b397a610ce93f6a0dd807ac04507981a450e"
+          }
+        },
+        "replay_dir": "/workspace/artifacts/scenarios/acceptance_deactivation_replay",
+        "replay_identical": true,
+        "scenario_passed": true,
+        "script": "/workspace/scenarios/acceptance_deactivation.json"
+      },
+      {
+        "canonical_dir": "/workspace/artifacts/scenarios/acceptance_competition",
+        "checks_passed": 12,
+        "checks_total": 12,
+        "failed_checks": [],
+        "key": "competition",
+        "manifest_sha256": {
+          "run1": "5e96971216915b44005ea23d4fbd646330136bd32061c58f3dcb1b265ae33869",
+          "run2": "5e96971216915b44005ea23d4fbd646330136bd32061c58f3dcb1b265ae33869"
+        },
+        "receipt_files": {
+          "competition_all_receipts.jsonl": {
+            "bytes": 2087,
+            "lines": 7,
+            "path": "/workspace/artifacts/receipts/competition_all_receipts.jsonl",
+            "sha256": "11422820ced463d494eba3783ebf117138b262ffd051caccaa6388ad5de7a9ea"
+          },
+          "competition_bulk_stock2.jsonl": {
+            "bytes": 875,
+            "lines": 3,
+            "path": "/workspace/artifacts/receipts/competition_bulk_stock2.jsonl",
+            "sha256": "eeb739166f547081d4cd851323240f4eee75cbc9c5c74c516840d6b6873db602"
+          },
+          "competition_events.jsonl": {
+            "bytes": 276,
+            "lines": 2,
+            "path": "/workspace/artifacts/receipts/competition_events.jsonl",
+            "sha256": "8a68b4203f14e7d30e5aedad959d0923aef13974a7f89f83337e62c790324b01"
+          },
+          "competition_single_stock1.jsonl": {
+            "bytes": 608,
+            "lines": 2,
+            "path": "/workspace/artifacts/receipts/competition_single_stock1.jsonl",
+            "sha256": "6bfe0c2acba58f363c3346413b3cacb5dd109e0b775375a9e12afa8fddb4d384"
+          },
+          "competition_stock_drift.jsonl": {
+            "bytes": 604,
+            "lines": 2,
+            "path": "/workspace/artifacts/receipts/competition_stock_drift.jsonl",
+            "sha256": "85d656c87c7bf075987965d4624c1623f27ef7c626f423e54ad44199e7a3c655"
+          }
+        },
+        "replay_dir": "/workspace/artifacts/scenarios/acceptance_competition_replay",
+        "replay_identical": true,
+        "scenario_passed": true,
+        "script": "/workspace/scenarios/acceptance_competition.json"
+      }
+    ]
+  },
+  "title": "礼堂布场筛选与保留重放 — 同次验收报告"
+}

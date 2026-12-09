@@ -1,0 +1,2 @@
+{"attempts":[{"equipment_id":"SOLO","ok":true,"reason":"reserved","stock_after":0}],"equipment_id":"SOLO","kind":"retention","note":null,"order_id":"COMP_A","phase":"contention_single","qty":1,"reason":null,"request_id":"CMP_A","seq":1,"status":"reserved","stock_after":0}
+{"attempts":[{"equipment_id":"SOLO","ok":false,"qty":1,"reason":"stock_exhausted","stock":0}],"equipment_id":null,"kind":"retention","note":"候选器材当前可用库存均不足","order_id":"COMP_B","phase":"contention_single","qty":1,"reason":"no_available_stock","request_id":"CMP_B","seq":2,"status":"failed","stock_after":null}

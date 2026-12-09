@@ -1,0 +1,13 @@
+{
+  "equipment_with_remaining_stock": 0,
+  "failed_orders": 56738,
+  "failure_reasons": {
+    "no_available_stock": 19876,
+    "no_candidate": 36862
+  },
+  "plan": "/workspace/artifacts/main_plan_packed.jsonl",
+  "receipts": "/workspace/artifacts/receipts/big_retention_receipts.jsonl",
+  "requests": 65536,
+  "reserved_orders": 8798,
+  "total_units_deducted": 13995
+}

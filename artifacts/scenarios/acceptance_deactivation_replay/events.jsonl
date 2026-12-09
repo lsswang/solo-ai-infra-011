@@ -1,0 +1,2 @@
+{"allocations":[{"equipment_id":"LC01","qty":1,"seq":1}],"note":"活动结束出库，进入可查历史","order_id":"ORD_HIST","type":"ship"}
+{"active":false,"affected_unshipped":[{"arrival_seq":2,"equipment_id":"LC01","order_id":"ORD_LIGHT_A","qty":1}],"equipment_id":"LC01","note":"紧急停用：影响所有未出库订单及其剩余调配","type":"deactivate","unaffected_shipped":[{"arrival_seq":1,"equipment_id":"LC01","order_id":"ORD_HIST","qty":1}]}

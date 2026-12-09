@@ -1,0 +1,2 @@
+{"attempts":[{"equipment_id":"DRIFT","ok":false,"qty":1,"reason":"stock_exhausted","stock":0}],"equipment_id":null,"kind":"retention","note":"候选器材当前可用库存均不足","order_id":"DRIFT_O","phase":"stock_drift","qty":1,"reason":"no_available_stock","request_id":"DRF_1","seq":6,"status":"failed","stock_after":null}
+{"attempts":[{"equipment_id":"DRIFT2","ok":true,"reason":"reserved","stock_after":0}],"equipment_id":"DRIFT2","kind":"retention","note":null,"order_id":"DRIFT2_O","phase":"stock_drift","qty":1,"reason":null,"request_id":"DRF_2","seq":7,"status":"reserved","stock_after":0}

@@ -1,0 +1,4 @@
+oracle dump: 65536 orders, 933238 ids, 3.24s -> /workspace/artifacts/oracle_expected.bin
+verify packed: orders=65536 ids=933238 mismatches=0 ok=True
+verify strided: orders=65536 ids=933238 mismatches=0 ok=True
+verify report: /workspace/report/verify_report.json

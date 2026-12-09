@@ -1,0 +1,13 @@
+[accept] native ready: stage_filter/1.0.0 sha=172bba1b1fff165d
+[accept] edge checks 11/11 ok=True
+[accept] verify packed: orders=65536 ids=933238 mismatches=0
+[accept] verify strided: orders=65536 ids=933238 mismatches=0
+[accept] bench packed: speedup=34.939x native_med=93.1ms tail=94.7ms py_med=3.25s
+[accept] bench strided: speedup=34.24x native_med=93.6ms tail=97.0ms py_med=3.21s
+[accept] RSS increment=19.82 MiB limit=96 ok=True
+[accept] main retention: reserved=8798 failed=56738 reasons={'no_available_stock': 19876, 'no_candidate': 36862}
+[accept] scenario deactivation: passed=True checks=14/14 replay_identical=True
+[accept] scenario competition: passed=True checks=12/12 replay_identical=True
+[accept] report: /workspace/report/acceptance_report.json
+[accept] markdown: /workspace/report/验收报告.md
+[accept] OVERALL=PASS elapsed=63.44s

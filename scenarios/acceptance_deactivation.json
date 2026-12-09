@@ -1,0 +1,109 @@
+{
+  "scenario": "deactivation_before_after",
+  "description": "紧急停用 LC01：停用前保留回执、已出库历史不受影响、未出库订单释放后改配 LC03、候选耗尽记录原因、跨库房候选不得凑单。",
+  "vocab": {
+    "灯光控台": 0,
+    "DMX": 1,
+    "特效灯控台": 2,
+    "幻影条件": 3
+  },
+  "warehouses": ["WH_MAIN", "WH_AUX"],
+  "catalog": [
+    {"id": "LC01", "warehouse": "WH_MAIN", "capacity": 2, "reg": 5,
+     "conditions": ["灯光控台", "DMX"],
+     "note": "紧急停用目标，容量2：一张已出库单+一张未出库单各占1"},
+    {"id": "LC02", "warehouse": "WH_MAIN", "capacity": 1, "reg": 6,
+     "conditions": ["灯光控台", "DMX"],
+     "note": "同插槽兼容型号，登记次序在 LC01 之后"},
+    {"id": "LC03", "warehouse": "WH_MAIN", "capacity": 1, "reg": 7,
+     "conditions": ["灯光控台", "DMX"],
+     "note": "停用后剩余调配的成功替代"},
+    {"id": "LC_AUX", "warehouse": "WH_AUX", "capacity": 5, "reg": 0,
+     "conditions": ["灯光控台", "DMX"],
+     "note": "其他库房同条件器材，WH_MAIN 订单严禁用它凑齐"},
+    {"id": "FX01", "warehouse": "WH_MAIN", "capacity": 1, "reg": 8,
+     "conditions": ["特效灯控台"]}
+  ],
+  "orders": [
+    {"id": "ORD_HIST", "warehouse": "WH_MAIN", "need": 1,
+     "conditions": ["灯光控台", "DMX"],
+     "note": "停用前已出库，其 LC01 历史回执必须保留"},
+    {"id": "ORD_LIGHT_A", "warehouse": "WH_MAIN", "need": 1,
+     "conditions": ["灯光控台", "DMX"],
+     "note": "未出库，停用 LC01 后在途分配被释放并改配"},
+    {"id": "ORD_LIGHT_B", "warehouse": "WH_MAIN", "need": 1,
+     "conditions": ["灯光控台"],
+     "note": "停用前批次中 LC01 已空，顺延拿到 LC02"},
+    {"id": "ORD_UNIQUE", "warehouse": "WH_MAIN", "need": 1,
+     "conditions": ["特效灯控台"]},
+    {"id": "ORD_AUX_TRAP", "warehouse": "WH_AUX", "need": 1,
+     "conditions": ["灯光控台", "DMX"],
+     "note": "本库房订单只能命中 LC_AUX"},
+    {"id": "ORD_LIGHT_C", "warehouse": "WH_MAIN", "need": 1,
+     "conditions": ["灯光控台"],
+     "note": "停用后才到达，LC01 停用、LC02/LC03 均被占，办理失败并记录原因"},
+    {"id": "ORD_NO_MATCH", "warehouse": "WH_MAIN", "need": 1,
+     "conditions": ["幻影条件"],
+     "note": "筛选集合为空，保留时记录 no_candidate"}
+  ],
+  "events": [
+    {
+      "op": "retain_batch",
+      "phase": "before_deactivate",
+      "out": "receipts/deact_before.jsonl",
+      "requests": [
+        {"request_id": "R_HIST", "order": "ORD_HIST"},
+        {"request_id": "R_LIGHT_A", "order": "ORD_LIGHT_A"},
+        {"request_id": "R_LIGHT_B", "order": "ORD_LIGHT_B"},
+        {"request_id": "R_UNIQUE", "order": "ORD_UNIQUE"},
+        {"request_id": "R_AUX", "order": "ORD_AUX_TRAP"}
+      ]
+    },
+    {"op": "ship", "order": "ORD_HIST",
+     "note": "活动结束出库，进入可查历史"},
+    {
+      "op": "deactivate",
+      "equipment": "LC01",
+      "note": "紧急停用：影响所有未出库订单及其剩余调配",
+      "out": "events/deactivation_release.jsonl"
+    },
+    {
+      "op": "retain_batch",
+      "phase": "after_deactivate",
+      "out": "receipts/deact_after.jsonl",
+      "requests": [
+        {"request_id": "REALLOC_A", "order": "ORD_LIGHT_A",
+         "note": "停用释放后的剩余调配重办"},
+        {"request_id": "R_LIGHT_C", "order": "ORD_LIGHT_C"},
+        {"request_id": "R_NO_MATCH", "order": "ORD_NO_MATCH"}
+      ]
+    }
+  ],
+  "expect": [
+    {"type": "receipt", "request_id": "R_HIST", "seq": 1,
+     "status": "reserved", "equipment_id": "LC01", "qty": 1},
+    {"type": "receipt", "request_id": "R_LIGHT_A", "seq": 2,
+     "status": "reserved", "equipment_id": "LC01"},
+    {"type": "receipt", "request_id": "R_LIGHT_B", "seq": 3,
+     "status": "reserved", "equipment_id": "LC02"},
+    {"type": "receipt", "request_id": "R_UNIQUE", "seq": 4,
+     "status": "reserved", "equipment_id": "FX01"},
+    {"type": "receipt", "request_id": "R_AUX", "seq": 5,
+     "status": "reserved", "equipment_id": "LC_AUX"},
+    {"type": "history_contains", "order": "ORD_HIST", "equipment": "LC01"},
+    {"type": "deactivation", "equipment": "LC01",
+     "affected_orders": ["ORD_LIGHT_A"],
+     "unaffected_shipped": ["ORD_HIST"]},
+    {"type": "release_exists", "order": "ORD_LIGHT_A", "equipment": "LC01"},
+    {"type": "receipt", "request_id": "REALLOC_A", "seq": 6,
+     "status": "reserved", "equipment_id": "LC03"},
+    {"type": "receipt", "request_id": "R_LIGHT_C", "seq": 7,
+     "status": "failed", "reason": "no_available_stock"},
+    {"type": "receipt", "request_id": "R_NO_MATCH", "seq": 8,
+     "status": "failed", "reason": "no_candidate"},
+    {"type": "receipt_count", "phase": "before_deactivate",
+     "status": "reserved", "count": 5},
+    {"type": "receipt_count", "phase": "after_deactivate",
+     "status": "reserved", "count": 1}
+  ]
+}
